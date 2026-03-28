@@ -21,3 +21,9 @@ dev = [
     "marimo>=0.21.1",
     "ruff>=0.15.8",
 ]
+
+[tool.uv.workspace]
+members = [
+    "test_lib",
+    "test_app",
+]

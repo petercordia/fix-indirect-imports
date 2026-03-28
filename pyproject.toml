@@ -1,0 +1,23 @@
+[project]
+name = "fix-indirect-imports"
+version = "0.1.0"
+description = "A tool CLI for fixing indirec imports"
+readme = "README.md"
+authors = [
+    { name = "Peter Gerlagh", email = "peter.gerlagh@proton.me" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+fix-indirect-imports = "fix_indirect_imports:main"
+
+[build-system]
+requires = ["uv_build>=0.11.1,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "marimo>=0.21.1",
+    "ruff>=0.15.8",
+]

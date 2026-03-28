@@ -11,3 +11,12 @@ def find_py_files(folder: Path) -> Iterator[Path]:
                 yield child
         else:
             yield from find_py_files(child)
+
+
+def get_module_name(file: Path) -> str:
+    reversed_components = [file.name.removesuffix(".py")]
+    for name in reversed(file.parent.parts):
+        if name == "src":
+            break
+        reversed_components.append(name)
+    return ".".join(reversed(reversed_components))

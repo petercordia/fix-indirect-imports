@@ -23,8 +23,7 @@ def _(Path, ast, file):
     class NodePrinter(ast.NodeVisitor):
         def parse(self, file: Path):
             self.visit(ast.parse(file.read_text(), filename=file))
-        
-    
+
         def generic_visit(self, node: ast.AST):
             print(type(node), ": ", node.__dict__)
             super().generic_visit(node)

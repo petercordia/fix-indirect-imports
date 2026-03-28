@@ -1,0 +1,1 @@
+This project was build because I want a CLI tool that turns indirect imports into direct imports. The initial focus is on from imports, because my IDE keeps recommending indirect from imports, and I figure at this point it would be easiest if I could just accept those recommendations and then run this tool.

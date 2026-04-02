@@ -24,18 +24,51 @@ def _(Path, ast, file):
         def parse(self, file: Path):
             self.visit(ast.parse(file.read_text(), filename=file))
 
+
         def generic_visit(self, node: ast.AST):
             print(type(node), ": ", node.__dict__)
             super().generic_visit(node)
 
     np = NodePrinter()
     np.parse(file)
-    return
+    return (np,)
 
 
 @app.cell
 def _(file):
     print(file.read_text())
+    return
+
+
+@app.cell
+def _(ast, np):
+    np.visit(ast.parse("""#type: ignore[misc]
+    if TYPE_CHECKING:
+      import foo as bar
+      d = 1
+    elif False:
+      x = 1
+      y = 1
+      z = 1
+    else:
+      import bar""", type_comments=True))
+    return
+
+
+@app.cell
+def _(ast):
+    print(ast.unparse(ast.parse("""
+    import z
+    from foo import bar #type: ignore[awake]
+    import x #type: ignore[nope]
+
+    x = 1
+    #type: ignore[nope]
+    x = 'b' #type: ignore[yep]
+
+    def f(x: int) -> float: # type: ignore[yolo]
+      return {x:x}
+    """, type_comments=True)))
     return
 
 

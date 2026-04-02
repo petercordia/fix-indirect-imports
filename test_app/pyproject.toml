@@ -19,4 +19,4 @@ requires = ["uv_build>=0.11.1,<0.12.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-lib = { workspace = true, editable = true }
+lib = { path = "../test_lib", editable = true }

@@ -20,10 +20,5 @@ build-backend = "uv_build"
 dev = [
     "marimo>=0.21.1",
     "ruff>=0.15.8",
-]
-
-[tool.uv.workspace]
-members = [
-    "test_lib",
-    "test_app",
+    "ty>=0.0.26",
 ]

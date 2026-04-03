@@ -20,6 +20,7 @@ build-backend = "uv_build"
 dev = [
     "constants",
     "marimo>=0.21.1",
+    "pytest>=9.0.2",
     "ruff>=0.15.8",
     "ty>=0.0.26",
 ]

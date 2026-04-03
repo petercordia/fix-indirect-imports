@@ -1,8 +1,19 @@
-import pytest
 import textwrap
 from fix_indirect_imports.object_finder import ObjectFinder, ImportFrom, Def
+import constants
 
+class TestFileTextEquivalence:
+   """Test that file reading and passing a string litteral have the same result"""
 
+   def test_with_lib_file(self):
+        file = constants.lib_root / "src/lib/core.py"
+        code = file.read_text()
+
+        file_reader = ObjectFinder(file=file)
+        code_reader = ObjectFinder(code=code)
+
+        assert file_reader.objects == code_reader.objects
+       
 class TestObjectFinderImports:
     """Test cases for import detection."""
     

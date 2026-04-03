@@ -26,10 +26,12 @@ class ObjectFinder(ast.NodeVisitor):
     
     objects: dict[str, Def | ImportFrom]
 
-    def __init__(self, file: Path | None = None):
+    def __init__(self, file: Path | None = None, code: str | None = None):
         self.objects = {}
         if file is not None:
             self.visit(ast.parse(file.read_text(), filename=file))
+        if code is not None:
+            self.visit(ast.parse(code, filename="string literal"))
 
     def visit_Import(self, node: ast.Import):
         for alias in node.names:

@@ -19,6 +19,11 @@ class Def(StrEnum):
     UnknownAssign = auto()
 
 class ObjectFinder(ast.NodeVisitor):
+    """This class finds all objects that are defined in the global scope of a
+    module, and tries to characterise what kind of object they are and, if
+    they're imported, where they're imported from.
+    """
+    
     objects: dict[str, Def | ImportFrom]
 
     def __init__(self, file: Path | None = None):
